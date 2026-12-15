@@ -1,36 +1,75 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🐾 The Serverless Odyssey — Petshop Catalog
 
-## Getting Started
+Aplikasi katalog petshop berbasis **Full-Stack Serverless** dengan dua peran pengguna: **Owner** (mengelola produk) dan **Customer** (menjelajahi katalog).
 
-First, run the development server:
+![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?style=for-the-badge&logo=supabase&logoColor=white)
+![Cloudinary](https://img.shields.io/badge/Cloudinary-3448C5?style=for-the-badge&logo=cloudinary&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## 📌 Fitur Utama
+
+| Peran | Kemampuan |
+|-------|-----------|
+| **Customer** | Melihat katalog, mencari & memfilter produk (makanan, aksesori, perawatan), melihat detail produk |
+| **Owner** | Login, tambah / ubah / hapus produk, unggah foto produk, kelola stok & harga |
+
+## 🏛️ Arsitektur 4 Pilar
+
+| Pilar | Teknologi | Peran |
+|-------|-----------|-------|
+| **1. Presentation & Compute** | Next.js 16 (App Router) | UI, Server Components, Server Actions |
+| **2. Data & Auth** | Supabase (PostgreSQL + Auth + RLS) | Data produk, akun, pembatasan hak akses Owner vs Customer |
+| **3. Media Delivery** | Cloudinary CDN | Penyimpanan & optimasi foto produk |
+| **4. Delivery & Edge** | Vercel + GitHub | CI/CD otomatis, hosting di Edge Network |
+
+```
+Browser ──► Vercel Edge (Next.js 16) ──► Supabase PostgreSQL (RLS)
+                    │
+                    └──────────────────► Cloudinary CDN (gambar)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## ⚙️ Panduan Setup Lokal
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+**Prasyarat:** Node.js 20+, akun Supabase, akun Cloudinary.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+# 1. Clone repositori
+git clone https://github.com/<username>/<nama-repo>.git
+cd <nama-repo>
 
-## Learn More
+# 2. Install dependensi
+npm install
 
-To learn more about Next.js, take a look at the following resources:
+# 3. Siapkan environment variable
+cp .env.example .env.local
+# Lalu isi semua nilai di .env.local
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# 4. Jalankan server development
+npm run dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Buka <http://localhost:3000>.
 
-## Deploy on Vercel
+> ⚠️ **Jangan pernah commit `.env.local`.** File ini sudah dilindungi `.gitignore`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🌿 Aturan Git Branch (4 Langkah)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. **Sinkronisasi** — `git checkout dev && git pull origin dev`
+2. **Buat branch fitur** — `git checkout -b feature/<nama-fitur>` (contoh: `feature/katalog-produk`)
+3. **Commit kecil & jelas** — gunakan format `feat:`, `fix:`, `docs:`, `chore:`
+4. **Pull Request** — push branch, buka PR ke `dev`, setelah review merge ke `main` (otomatis deploy ke Vercel)
+
+Branch `main` selalu stabil dan tidak boleh di-push langsung.
+
+## 🔐 Keamanan
+
+- Secret hanya disimpan di `.env.local` (lokal) dan Environment Variables Vercel (produksi).
+- Row Level Security (RLS) Supabase aktif: Customer hanya boleh membaca, Owner boleh menulis.
+- `SUPABASE_SERVICE_ROLE_KEY` dan `CLOUDINARY_API_SECRET` hanya dipakai di sisi server.
+
+## 📄 Lisensi
+
+Proyek perkuliahan — untuk tujuan edukasi.

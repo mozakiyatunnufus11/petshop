@@ -1,8 +1,6 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
-# dependencies
-/node_modules
-/.pnp
+# ===== DEPENDENCIES =====
+node_modules/
+.pnp
 .pnp.*
 .yarn/*
 !.yarn/patches
@@ -10,32 +8,59 @@
 !.yarn/releases
 !.yarn/versions
 
-# testing
-/coverage
+# ===== NEXT.JS / TURBOPACK BUILD =====
+.next/
+out/
+build/
+next-env.d.ts
+*.tsbuildinfo
 
-# next.js
-/.next/
-/out/
-
-# production
-/build
-
-# misc
-.DS_Store
+# ===== SECRETS (JANGAN PERNAH DI-COMMIT) =====
+.env
+.env.local
+.env.*.local
+.env.development
+.env.production
+.env.test
 *.pem
+*.key
+*.crt
+secrets/
+# Template publik tetap boleh di-commit
+!.env.example
 
-# debug
+# ===== SUPABASE (local CLI) =====
+supabase/.branches/
+supabase/.temp/
+supabase/.env
+supabase/.env.*
+
+# ===== VERCEL =====
+.vercel/
+
+# ===== LOGS & DEBUG =====
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+pnpm-debug.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
-.env*
+# ===== TESTING =====
+coverage/
+.nyc_output/
 
-# vercel
-.vercel
+# ===== OS TEMPORARY FILES =====
+.DS_Store
+Thumbs.db
+Desktop.ini
+*~
+._*
 
-# typescript
-*.tsbuildinfo
-next-env.d.ts
+# ===== EDITOR / IDE =====
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+*.swo
